@@ -9,7 +9,7 @@ import { useAuth } from './stores/auth'
 import { resources } from './services/resources'
 import './style.css'
 const pinia=createPinia()
-const router=createRouter({history:createWebHistory(),routes:[
+const router=createRouter({history:createWebHistory(),scrollBehavior:()=>({top:0}),routes:[
  {path:'/',component:Home},
  {path:'/connexion',component:Login},
  {path:'/inscription',component:Login,props:{register:true}},
