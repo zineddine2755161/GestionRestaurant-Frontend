@@ -51,7 +51,7 @@ function changePage(n){page.value=n;load()}
   </div></div>
   <div class="actions"><button :disabled="busy">Enregistrer</button><button type="button" class="secondary" @click="editing=false">Annuler</button></div>
  </form>
- <div class="table-panel"><div class="table-toolbar"><input v-model="query" type="search" placeholder="Rechercher dans cette page" aria-label="Rechercher"><button class="secondary" @click="load">Actualiser</button></div>
+ <div class="table-panel"><div class="table-toolbar"><input v-model="query" type="search" placeholder="Rechercher dans cette page" aria-label="Rechercher"><button class="secondary" @click="query = ''">Effacer</button><button class="secondary" @click="load">Actualiser</button></div>
  <p v-if="busy&&!records.length" class="empty">Chargement…</p>
  <div v-else class="table-scroll"><table><thead><tr><th v-for="[k,label] in r.columns" :key="k">{{label}}</th><th>Actions</th></tr></thead>
  <tbody><tr v-for="row in shown" :key="row.id"><td v-for="[k] in r.columns" :key="k"><img v-if="k==='photo_url'&&row[k]" class="thumb" :src="imageUrl(row[k])" :alt="row.nom"><span v-else-if="k==='photo_url'">—</span><span v-else>{{show(row,k)}}</span></td><td><div class="row-actions"><button class="secondary" @click="start(row)">Modifier</button><button class="danger" @click="remove(row)">Supprimer</button></div></td></tr><tr v-if="!shown.length"><td :colspan="r.columns.length+1" class="empty">Aucun résultat.</td></tr></tbody></table></div>
